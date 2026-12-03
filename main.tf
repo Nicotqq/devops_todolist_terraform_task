@@ -4,7 +4,7 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "3.105.0"
     }
- }
+  }
 }
 
 provider "azurerm" {
@@ -20,21 +20,21 @@ resource "azurerm_resource_group" "rg" {
 module "todoapp_webserver_network" {
   source = "./modules/network"
 
-  resource_group_name            = azurerm_resource_group.rg.name
-  resource_group_location        = azurerm_resource_group.rg.location
+  resource_group_name     = azurerm_resource_group.rg.name
+  resource_group_location = azurerm_resource_group.rg.location
 
-  network_security_group_name    = "defaultnsg"
+  network_security_group_name = "defaultnsg"
 
-  virtual_network_name           = "vnet"
-  virtual_network_address        = "10.0.0.0/16"
+  virtual_network_name    = "vnet"
+  virtual_network_address = "10.0.0.0/16"
 
-  virtual_machine_subnet_name    = "default"
-  subnet_address                 = "10.0.0.0/24"
+  virtual_machine_subnet_name = "default"
+  subnet_address              = "10.0.0.0/24"
 
   virtual_machine_network_interface = "matebox-nic"
 
-  virtual_machine_ip_address     = "linuxboxpip"
-  dns_label                      = "umbrellainc"
+  virtual_machine_ip_address = "linuxboxpip"
+  dns_label                  = "matetask"
 
 }
 
@@ -58,5 +58,5 @@ module "todoapp_webserver_storage" {
 
   resource_group_name     = azurerm_resource_group.rg.name
   resource_group_location = azurerm_resource_group.rg.location
-  storage_account_name    = "task12artifacts01" 
+  storage_account_name    = "task12artifacts01"
 }
