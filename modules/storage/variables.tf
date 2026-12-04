@@ -5,9 +5,9 @@ variable "storage_account_name" {
 }
 
 variable "azurerm_storage_container" {
-    description = "The name of the storage container"
-    type        = string
-    default     = "examplecontainername"
+  description = "The name of the storage container"
+  type        = string
+  default     = "task-artifacts"
 }
 
 variable "resource_group_name" {
